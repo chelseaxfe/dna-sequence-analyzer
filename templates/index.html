@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DNA Sequence Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-icon">🧬</div>
+      <h1>DNA Sequence Analyzer</h1>
+      <p>Paste a DNA sequence to compute GC content, the complementary strand, and nucleotide composition.</p>
+    </header>
+
+    <main class="panel">
+      <section class="input-card">
+        <label for="sequence">DNA Sequence</label>
+        <textarea
+          id="sequence"
+          placeholder="e.g. ATCGGCTAGCTAGCTACGATCGATCGTAGCTAGCTAGCATCG"
+          spellcheck="false"
+        ></textarea>
+
+        <div class="input-footer">
+          <span id="charCount" class="char-count">0 bases</span>
+          <div class="actions">
+            <button id="exampleBtn" class="btn btn-ghost" type="button">Load Example</button>
+            <button id="clearBtn" class="btn btn-ghost" type="button">Clear</button>
+            <button id="analyzeBtn" class="btn btn-primary" type="button">Analyze</button>
+          </div>
+        </div>
+
+        <p id="errorMessage" class="error-message" hidden></p>
+      </section>
+
+      <section id="results" class="results" hidden>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-label">Sequence Length</span>
+            <span id="statLength" class="stat-value">0</span>
+            <span class="stat-unit">bases</span>
+          </div>
+          <div class="stat-card highlight">
+            <span class="stat-label">GC Content</span>
+            <span id="statGC" class="stat-value">0%</span>
+            <span class="stat-unit">G + C</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">AT Content</span>
+            <span id="statAT" class="stat-value">0%</span>
+            <span class="stat-unit">A + T</span>
+          </div>
+        </div>
+
+        <div class="strand-grid">
+          <div class="strand-card">
+            <div class="strand-header">
+              <h3>Original Strand (5' → 3')</h3>
+              <button class="copy-btn" data-target="strandOriginal" type="button">Copy</button>
+            </div>
+            <code id="strandOriginal" class="sequence-display"></code>
+          </div>
+          <div class="strand-card">
+            <div class="strand-header">
+              <h3>Complementary Strand (3' → 5')</h3>
+              <button class="copy-btn" data-target="strandComplement" type="button">Copy</button>
+            </div>
+            <code id="strandComplement" class="sequence-display"></code>
+          </div>
+          <div class="strand-card">
+            <div class="strand-header">
+              <h3>Reverse Complement (5' → 3')</h3>
+              <button class="copy-btn" data-target="strandReverseComplement" type="button">Copy</button>
+            </div>
+            <code id="strandReverseComplement" class="sequence-display"></code>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Nucleotide Frequency</h3>
+          <div class="chart-wrapper">
+            <canvas id="frequencyChart"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>DNA Sequence Analyzer &mdash; built with Flask</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
